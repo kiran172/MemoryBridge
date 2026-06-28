@@ -2,6 +2,9 @@
 
 24/7 AI companion for elderly parents with dementia — built for NRI families.
 
+## Live Demo
+**[https://memory-bridge-1.replit.app](https://memory-bridge-1.replit.app)**
+
 ## Setup
 
 ### 1. Run SQL schema in InsForge
