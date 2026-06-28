@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MemoryBridge
 
-## Getting Started
+24/7 AI companion for elderly parents with dementia — built for NRI families.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 1. Run SQL schema in InsForge
+Go to InsForge → Memory_Bridge project → SQL Editor → paste `schema.sql` → Run
+
+### 2. Fill .env.local
+```
+INSFORGE_URL=your-insforge-project-url
+INSFORGE_API_KEY=your-insforge-api-key
+INSFORGE_ANON_KEY=your-insforge-anon-key
+INSFORGE_GATEWAY_URL=https://openrouter.ai/api/v1
+INSFORGE_GATEWAY_KEY=sk-or-v1-your-key
+YOU_API_KEY=your-youcom-api-key
+TAVILY_API_KEY=your-tavily-api-key
+TAVUS_API_KEY=your-tavus-api-key
+TAVUS_PERSONA_ID=your-tavus-persona-id
+NEXT_PUBLIC_TAVUS_PERSONA_ID=your-tavus-persona-id
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Run backend (Terminal 1)
+```bash
+node server/index.js
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Run frontend (Terminal 2)
+```bash
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 5. Open in browser
+- Setup: http://localhost:3000/setup
+- Patient view (open on phone): http://localhost:3000/parent
+- Dashboard: http://localhost:3000/dashboard
 
-## Learn More
+## Tech Stack
+- **InsForge** — DB (families, conversations, alerts, medication, meals) + model gateway (OpenRouter → claude-haiku)
+- **You.com** — Real-time dementia care research grounding on every AI response
+- **Tavily** — Caretaker tips fetched when any alert fires
+- **Tavus** — AI video avatar with child's face for patient companion
+- **Web Speech API** — Voice input + output on patient screen
+- **getUserMedia + Canvas** — Silent motion detection, local only, no data leaves device
+- **Geolocation API** — Location tracking vs safe zone
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Demo flow
+1. Open /setup, fill Ammamma's details, set medicine reminder 2 min from now
+2. Open /parent on phone browser
+3. Reminder fires — tune plays, voice speaks
+4. Talk to AI — "I miss my family"
+5. Tap "See Kiran" — Tavus video opens
+6. Walk phone outside safe zone — dashboard goes red
+7. Open /dashboard on laptop — see alerts, meds, summary
