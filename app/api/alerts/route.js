@@ -1,9 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
-
-const supabase = createClient(
-  process.env.INSFORGE_URL,
-  process.env.INSFORGE_API_KEY
-)
+import { insforge as supabase } from '@/lib/insforge'
 
 export async function GET(req) {
   const { searchParams } = new URL(req.url)

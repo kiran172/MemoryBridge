@@ -1,12 +1,7 @@
 import { searchYouCom } from '@/lib/youcom'
 import { searchTavily } from '@/lib/tavily'
 import { scoreDistress } from '@/lib/detector'
-import { createClient } from '@supabase/supabase-js'
-
-const supabase = createClient(
-  process.env.INSFORGE_URL,
-  process.env.INSFORGE_API_KEY
-)
+import { insforge as supabase } from '@/lib/insforge'
 
 export async function POST(req) {
   const { message, family_id } = await req.json()
