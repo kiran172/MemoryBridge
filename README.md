@@ -3,7 +3,7 @@
 24/7 AI companion for elderly parents with dementia — built for NRI families.
 
 ## Live Demo
-**[https://memory-bridge-1.replit.app](https://MemoryBridgeKiranOguri.replit.app)**
+**[Click to experience and play with Memory Bridge](https://MemoryBridgeKiranOguri.replit.app)]**
 
 ## Setup
 
